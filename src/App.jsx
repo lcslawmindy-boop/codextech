@@ -232,6 +232,7 @@ import AngelInvestorPlaybook from './pages/AngelInvestorPlaybook';
 import HandoffChecklist from './pages/HandoffChecklist';
 import InvestorStatus from './pages/InvestorStatus';
 import ExecutiveSummary from './pages/ExecutiveSummary';
+import RestorationPortfolio from './pages/RestorationPortfolio';
 
 
 const AuthenticatedApp = () => {
@@ -442,6 +443,7 @@ const AuthenticatedApp = () => {
             <Route path="/handoff-checklist" element={<HandoffChecklist />} />
             <Route path="/investor-status" element={<InvestorStatus />} />
             <Route path="/executive-summary" element={<ExecutiveSummary />} />
+            <Route path="/restoration-portfolio" element={<RestorationPortfolio />} />
             <Route path="/wix-import" element={<WixCourseImport />} />
             <Route path="/email-funnel" element={<EmailFunnel />} />
             <Route path="/product-ladder" element={<ProductLadder />} />

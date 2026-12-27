@@ -1,0 +1,96 @@
+{
+  "name": "RestorationInvention",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string",
+      "description": "Portfolio code, e.g. RP-01"
+    },
+    "name": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "Human healing",
+        "Planet restoration"
+      ],
+      "enumColors": [
+        "green",
+        "blue"
+      ]
+    },
+    "inspiredBy": {
+      "type": "string",
+      "description": "Archive idea that inspired the concept"
+    },
+    "science": {
+      "type": "string",
+      "description": "Published science it relies on"
+    },
+    "problem": {
+      "type": "string"
+    },
+    "solution": {
+      "type": "string"
+    },
+    "novelty": {
+      "type": "string",
+      "description": "Proposed novelty, not yet searched"
+    },
+    "claim": {
+      "type": "string",
+      "description": "Draft independent claim, confidential"
+    },
+    "market": {
+      "type": "string"
+    },
+    "licensees": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "pathway": {
+      "type": "string"
+    },
+    "firstStep": {
+      "type": "string"
+    },
+    "risk": {
+      "type": "string"
+    },
+    "score": {
+      "type": "number",
+      "description": "AI judgment out of 100, advisory only"
+    }
+  },
+  "required": [
+    "code",
+    "name",
+    "domain"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

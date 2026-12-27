@@ -51,6 +51,9 @@ export default function ZDS33Admin() {
           <Link to="/executive-summary" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-600/20 border border-teal-600/40 text-teal-300 text-xs font-bold hover:bg-teal-600/30">
             📄 Executive Summary — one-page valuation + viability (PDF) →
           </Link>
+          <Link to="/restoration-portfolio" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-lime-600/20 border border-lime-600/40 text-lime-300 text-xs font-bold hover:bg-lime-600/30">
+            🌍 Restoration Portfolio — 10 new inventions for healing + planet (investor PDF) →
+          </Link>
         </div>
         <div className="flex gap-1 border-b border-slate-800 mb-5 overflow-x-auto">
           {TABS.map(([k, l]) => (
