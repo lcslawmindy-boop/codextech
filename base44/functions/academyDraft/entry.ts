@@ -1,12 +1,14 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 import { courseLessons } from '../../shared/academyAccess.ts';
+import { sourceNotesFor } from '../../shared/academySourceNotes.ts';
 
 const RULES = `You write honest science courses for school students, university students and curious learners.
 Rules you must follow:
 - State what mainstream science holds first. Then describe the unconventional claim, who made it, what evidence was offered, and why it is or is not accepted.
 - Never present free energy, over-unity, scalar weapons, psychokinesis, mind control or electromagnetic disease cures as real or validated. Treat them as historical claims to examine.
 - Never give medical advice, treatment protocols, or instructions for building high-voltage, radiating or therapeutic devices.
-- Never invent papers, authors, findings, quotes, statistics or page numbers. The only source you may cite is the archive source given, as [1].
+- Never invent papers, authors, findings, quotes, statistics or page numbers. Cite only the numbered sources given, and only where the lesson discusses what they say. Never copy their wording beyond a few quoted words.
+- Do not comment on the archive, the supplied sources or these rules. Write for the student about the subject.
 - If a statement needs a source you were not given, still write it plainly but list it in claims_to_review.
 - Write equations in fenced code blocks using plain text symbols. No LaTeX. No filler.`;
 
@@ -49,13 +51,19 @@ export default async function(req) {
       const course = await db.AcademyCourse.get(lesson.course_id);
       const item = course.inventory_id ? await db.AcademyInventory.get(course.inventory_id).catch(missing) : null;
       const siblings = await courseLessons(base44, course.id);
+      const extra = sourceNotesFor(course.title);
+      const labels = [item?.source, ...extra.map((n) => n.label)].filter(Boolean);
+      const sources = labels.map((label, i) => {
+        const notes = extra.find((n) => n.label === label)?.notes;
+        return `[${i + 1}] ${label}${notes ? `. What it claims (claims, not facts): ${notes}` : ''}`;
+      }).join('\n');
       const out = await base44.asServiceRole.integrations.Core.InvokeLLM({
-        prompt: `${RULES}\n\nCourse: ${course.title}\nCourse description: ${course.description}\nArchive source [1]: ${item?.source || 'none, so do not cite anything'}\nAll lessons: ${siblings.map((l) => l.title).join('; ')}\n\nWrite ONLY this lesson: "${lesson.title}"\nObjective: ${lesson.objective}\n\nsimplified: 300-450 words with everyday analogies. technical: 400-600 words with correct terms, equations and a worked example where relevant. advanced: 350-550 words on theory, assumptions, limits and the state of the evidence. All three must agree. applications and misconceptions: short markdown. quiz: 4 questions with 4 options each; answer_index starts at 0.`,
+        prompt: `${RULES}\n\nCourse: ${course.title}\nCourse description: ${course.description}\nSources:\n${sources || 'none, so do not cite anything'}\nAll lessons: ${siblings.map((l) => l.title).join('; ')}\n\nWrite ONLY this lesson: "${lesson.title}"\nObjective: ${lesson.objective}\n\nsimplified: 300-450 words with everyday analogies. technical: 400-600 words with correct terms, equations and a worked example where relevant. advanced: 350-550 words on theory, assumptions, limits and the state of the evidence. All three must agree. applications and misconceptions: short markdown. quiz: 4 questions with 4 options each; answer_index starts at 0.`,
         response_json_schema: LESSON,
       });
       const saved = await db.AcademyLesson.update(lesson.id, {
         ...out, status: 'draft',
-        citations: lesson.citations?.length ? lesson.citations : (item?.source ? [{ label: item.source, url: '', kind: 'historical', verified: false }] : []),
+        citations: lesson.citations?.length ? lesson.citations : labels.map((label) => ({ label, url: '', kind: 'historical', verified: false })),
       });
       return Response.json({ lesson: saved });
     }
