@@ -1,0 +1,98 @@
+{
+  "name": "AcademyInventory",
+  "type": "object",
+  "properties": {
+    "position": {
+      "type": "integer"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "course",
+        "document"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ]
+    },
+    "original_title": {
+      "type": "string",
+      "description": "Exact title from the existing catalog"
+    },
+    "tagline": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "price_text": {
+      "type": "string",
+      "description": "Exact price text from the existing catalog"
+    },
+    "price_cents": {
+      "type": "integer",
+      "description": "Digital price parsed from the existing catalog"
+    },
+    "source": {
+      "type": "string",
+      "description": "Source material named in the existing catalog"
+    },
+    "module_titles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "claim_flag": {
+      "type": "string",
+      "enum": [
+        "disputed_physics",
+        "energy_claim",
+        "medical_claim",
+        "extraordinary_claim"
+      ],
+      "enumColors": [
+        "yellow",
+        "yellow",
+        "red",
+        "red"
+      ],
+      "description": "Main reason this item needs an evidence review before sale"
+    },
+    "stripe_product_id": {
+      "type": "string"
+    },
+    "course_id": {
+      "type": "string",
+      "description": "AcademyCourse draft created from this item"
+    }
+  },
+  "required": [
+    "kind",
+    "original_title"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

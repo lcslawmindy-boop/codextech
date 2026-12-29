@@ -101,6 +101,8 @@ export const PAGE_GROUPS = [
     color: "#3b82f6",
     icon: "🎓",
     pages: [
+      { emoji: "🏛️", label: "ZARP Academy", path: "/academy", desc: "Public course storefront" },
+      { emoji: "🗂️", label: "Academy Admin", path: "/academy/admin", desc: "Draft, review, price and publish courses", admin: true },
       { emoji: "🎓", label: "Courses", path: "/courses", desc: "Course catalog" },
       { emoji: "🗂️", label: "Course Catalogue", path: "/course-catalogue", desc: "Catalogue v2" },
       { emoji: "📖", label: "My Learning", path: "/my-learning", desc: "Your courses" },

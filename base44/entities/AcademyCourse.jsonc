@@ -1,0 +1,132 @@
+{
+  "name": "AcademyCourse",
+  "type": "object",
+  "properties": {
+    "slug": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string",
+      "description": "One-sentence value proposition for cards"
+    },
+    "description": {
+      "type": "string"
+    },
+    "objectives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "audience": {
+      "type": "string"
+    },
+    "prerequisites": {
+      "type": "string"
+    },
+    "level": {
+      "type": "string",
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ],
+      "default": "beginner"
+    },
+    "evidence_note": {
+      "type": "string",
+      "description": "Public statement of how well established the subject is"
+    },
+    "cover_style": {
+      "type": "string",
+      "enum": [
+        "wave",
+        "field",
+        "network",
+        "orbit",
+        "lattice"
+      ],
+      "default": "wave"
+    },
+    "is_free": {
+      "type": "boolean",
+      "default": false
+    },
+    "price_cents": {
+      "type": "integer"
+    },
+    "lesson_count": {
+      "type": "integer",
+      "default": 0
+    },
+    "total_minutes": {
+      "type": "integer",
+      "default": 0
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "inventory_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published"
+      ],
+      "enumColors": [
+        "gray",
+        "green"
+      ],
+      "default": "draft"
+    }
+  },
+  "required": [
+    "slug",
+    "title",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.status": "published"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

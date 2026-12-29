@@ -1,6 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ── ZARP ACADEMY TOKENS ── */
+:root {
+  --academy-night: 226 52% 7%;
+  --academy-panel: 226 42% 11%;
+  --academy-line: 225 28% 21%;
+  --academy-ink: 42 32% 94%;
+  --academy-dim: 224 18% 72%;
+  --academy-gold: 42 66% 62%;
+  --academy-teal: 176 68% 52%;
+  --academy-violet: 262 74% 74%;
+}
 
 /* ── PLATFORM SURFACE TOKENS (themeable grays) ────────────────────────────── */
 :root {

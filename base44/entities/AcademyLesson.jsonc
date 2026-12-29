@@ -1,0 +1,161 @@
+{
+  "name": "AcademyLesson",
+  "type": "object",
+  "properties": {
+    "course_id": {
+      "type": "string"
+    },
+    "position": {
+      "type": "integer"
+    },
+    "module": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "minutes": {
+      "type": "integer"
+    },
+    "objective": {
+      "type": "string"
+    },
+    "simplified": {
+      "type": "string",
+      "description": "Markdown"
+    },
+    "technical": {
+      "type": "string",
+      "description": "Markdown"
+    },
+    "advanced": {
+      "type": "string",
+      "description": "Markdown"
+    },
+    "applications": {
+      "type": "string",
+      "description": "Markdown"
+    },
+    "misconceptions": {
+      "type": "string",
+      "description": "Markdown"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "simulation": {
+      "type": "string",
+      "enum": [
+        "none",
+        "wave",
+        "interference"
+      ],
+      "default": "none"
+    },
+    "quiz": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "answer_index": {
+            "type": "integer"
+          },
+          "explanation": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "citations": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "established",
+              "peer_reviewed",
+              "historical",
+              "hypothesis",
+              "unverified"
+            ]
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "claims_to_review": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Claims an administrator must check before approval"
+    },
+    "is_preview": {
+      "type": "boolean",
+      "default": false
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "outline",
+        "draft",
+        "approved"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "green"
+      ],
+      "default": "outline"
+    }
+  },
+  "required": [
+    "course_id",
+    "title",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

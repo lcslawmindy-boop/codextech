@@ -233,6 +233,14 @@ import HandoffChecklist from './pages/HandoffChecklist';
 import InvestorStatus from './pages/InvestorStatus';
 import ExecutiveSummary from './pages/ExecutiveSummary';
 import RestorationPortfolio from './pages/RestorationPortfolio';
+import AcademyLayout from './components/academy/AcademyLayout';
+import AcademyHome from './pages/academy/AcademyHome';
+import AcademyCatalog from './pages/academy/AcademyCatalog';
+import CourseSalesPage from './pages/academy/CourseSalesPage';
+import CoursePlayer from './pages/academy/CoursePlayer';
+import MyCourses from './pages/academy/MyCourses';
+import AcademyLab from './pages/academy/AcademyLab';
+import AcademyAdmin from './pages/academy/AcademyAdmin';
 
 
 const AuthenticatedApp = () => {
@@ -289,6 +297,17 @@ const AuthenticatedApp = () => {
           <Route path="/zds33/portfolio/:slug" element={<IntegratedSystems />} />
           <Route path="/zds33/tech/:id" element={<TechnologyDetail />} />
           <Route path="/zds33-vdr" element={<ZDS33VDRShowcase />} />
+        </Route>
+        <Route element={<AcademyLayout />}>
+          <Route path="/academy" element={<AcademyHome />} />
+          <Route path="/academy/courses" element={<AcademyCatalog />} />
+          <Route path="/academy/course/:slug" element={<CourseSalesPage />} />
+          <Route path="/academy/learn/:slug" element={<CoursePlayer />} />
+          <Route path="/academy/lab" element={<AcademyLab />} />
+          <Route path="/academy/my-courses" element={<MyCourses />} />
+          <Route element={<AdminGuard />}>
+            <Route path="/academy/admin" element={<AcademyAdmin />} />
+          </Route>
         </Route>
         <Route element={<MobileLayout />}>
           <Route path="/" element={<ConceptGraph />} />

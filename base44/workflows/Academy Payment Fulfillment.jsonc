@@ -1,0 +1,42 @@
+{
+  "name": "Academy Payment Fulfillment",
+  "description": "Enrolls a buyer in their ZARP Academy course after Stripe confirms payment, and removes access after a full refund",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "app_payment",
+      "events": [
+        "payment_succeeded",
+        "payment_refunded"
+      ]
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "academy_payment_fulfillment",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "fulfill": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "academyFulfill",
+            "args": {
+              "event_type": "${ .trigger.event_type }",
+              "checkout_id": "${ .trigger.checkout_id }",
+              "payment_id": "${ .trigger.payment_id }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Enroll or revoke access",
+            "description": "Checks the payment with Stripe"
+          }
+        }
+      }
+    ]
+  }
+}

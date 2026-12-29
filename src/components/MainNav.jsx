@@ -5,6 +5,7 @@ const NAV_GROUPS = [
     label: "Learn",
     color: "#06b6d4",
     links: [
+      { emoji: "🏛️", label: "ZARP Academy", path: "/academy" },
       { emoji: "🎓", label: "Courses", path: "/courses" },
       { emoji: "📖", label: "My Learning", path: "/my-learning" },
       { emoji: "📖", label: "Glossary", path: "/glossary" },

@@ -59,6 +59,16 @@ module.exports = {
   				'4': 'hsl(var(--chart-4))',
   				'5': 'hsl(var(--chart-5))'
   			},
+  			academy: {
+  				night: 'hsl(var(--academy-night) / <alpha-value>)',
+  				panel: 'hsl(var(--academy-panel) / <alpha-value>)',
+  				line: 'hsl(var(--academy-line) / <alpha-value>)',
+  				ink: 'hsl(var(--academy-ink) / <alpha-value>)',
+  				dim: 'hsl(var(--academy-dim) / <alpha-value>)',
+  				gold: 'hsl(var(--academy-gold) / <alpha-value>)',
+  				teal: 'hsl(var(--academy-teal) / <alpha-value>)',
+  				violet: 'hsl(var(--academy-violet) / <alpha-value>)'
+  			},
   			sidebar: {
   				DEFAULT: 'hsl(var(--sidebar-background))',
   				foreground: 'hsl(var(--sidebar-foreground))',
@@ -69,6 +79,10 @@ module.exports = {
   				border: 'hsl(var(--sidebar-border))',
   				ring: 'hsl(var(--sidebar-ring))'
   			}
+  		},
+  		fontFamily: {
+  			academyhead: ['Marcellus', 'Georgia', 'serif'],
+  			academybody: ['Figtree', 'system-ui', 'sans-serif']
   		},
   		keyframes: {
   			'accordion-down': {
