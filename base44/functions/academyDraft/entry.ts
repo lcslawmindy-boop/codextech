@@ -61,6 +61,8 @@ export default async function(req) {
         prompt: `${RULES}\n\nCourse: ${course.title}\nCourse description: ${course.description}\nSources:\n${sources || 'none, so do not cite anything'}\nAll lessons: ${siblings.map((l) => l.title).join('; ')}\n\nWrite ONLY this lesson: "${lesson.title}"\nObjective: ${lesson.objective}\n\nsimplified: 300-450 words with everyday analogies. technical: 400-600 words with correct terms, equations and a worked example where relevant. advanced: 350-550 words on theory, assumptions, limits and the state of the evidence. All three must agree. applications and misconceptions: short markdown. quiz: 4 questions with 4 options each; answer_index starts at 0.`,
         response_json_schema: LESSON,
       });
+      const gaps = ['simplified', 'technical', 'advanced', 'applications', 'misconceptions', 'summary'].filter((k) => !out[k]?.trim());
+      if (gaps.length || out.quiz?.length !== 4) throw new Error('The AI returned an incomplete lesson. Please try again.');
       const saved = await db.AcademyLesson.update(lesson.id, {
         ...out, status: 'draft',
         citations: lesson.citations?.length ? lesson.citations : labels.map((label) => ({ label, url: '', kind: 'historical', verified: false })),
